@@ -140,6 +140,7 @@ function create_head3(string $title, array $user_options): void
     }
 
     foreach ($options['linktags'] as $linktag) {
+        if (is_null($linktag)) continue;
         $rel = htmlspecialchars12($linktag[0]);
         $ref = htmlspecialchars12($linktag[1]);
         echo "\n<link href='$ref' rel='$rel'>";
