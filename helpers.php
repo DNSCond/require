@@ -39,18 +39,6 @@ function normalize_newlines(string $string): string
     return str_replace("\r", "\n", str_replace("\r\n", "\n", "$string"));
 }
 
-function toDataSet(array $array): string
-{
-    $result = array();
-    foreach ($array as $key_ => $item) {
-        if (preg_match('/^[a-zA-Z0-9\\-]+$/D', $key = "$key_")) {
-            $val = htmlspecialchars12("$item");
-            $result[] = "data-$key='$val'";
-        }
-    }
-    return implode("\x20", $result);
-}
-
 function parseHeaders($string): array
 {
     $string = normalize_newlines($string);
@@ -77,6 +65,18 @@ function parseHeaders($string): array
         }
     }
     return array('headers' => $headers, 'body' => implode("\n", $reconstructed));
+}
+
+function toDataSet(array $array): string
+{
+    $result = array();
+    foreach ($array as $key_ => $item) {
+        if (preg_match('/^[a-zA-Z0-9\\-]+$/D', $key = "$key_")) {
+            $val = htmlspecialchars12("$item");
+            $result[] = "data-$key='$val'";
+        }
+    }
+    return implode("\x20", $result);
 }
 
 namespace Helpers\Getters;
