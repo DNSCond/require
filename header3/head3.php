@@ -1,8 +1,24 @@
 <?php namespace ANTHeader;
 
+use function Helpers\parseHeaders;
 use function Helpers\htmlspecialchars12;
 
 require_once __DIR__ . "/../helpers.php";
+$GLOBALS['announcement'] = '';
+if (file_exists(__DIR__ . '/../anouncement.txt')) {
+    $announcementFile = file_get_contents(__DIR__ . '/../anouncement.txt');
+    if (is_string($announcementFile)) {
+        $object = parseHeaders($announcementFile);
+        $json = json_encode($object['headers'], JSON_INVALID_UTF8_SUBSTITUTE);
+        /** @noinspection HtmlUnknownTarget */
+        $link = '<link href=/require/header3/ANTStylesheet.css rel=stylesheet>';
+        $script = "<SCRIPT type=application/json id=announcementFile>$json</SCRIPT>\n";
+        $GLOBALS['announcement'] = "<Div class=divs>$script<TEMPLATE ShadowRootMode=" .
+                "open>$link<DETAILS><SUMMARY>{$object['headers']['title']}</SUMMARY>"
+                . "{$object['body']}</DETAILS></TEMPLATE></Div>";
+    }
+}
+
 function create_head3(string $title, array $user_options): void
 {
     $options = [
@@ -181,7 +197,8 @@ function create_head3(string $title, array $user_options): void
         }
         echo "</ol></div></nav>";
     }
-    echo "\n<!-- WebPage -->\n\n";
+
+    echo "\n{$GLOBALS['announcement']}\n<!-- WebPage -->\n\n";
 }
 
 function getFrom(array $array, string|int $property, mixed $default = null): mixed

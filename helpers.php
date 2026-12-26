@@ -51,6 +51,34 @@ function toDataSet(array $array): string
     return implode("\x20", $result);
 }
 
+function parseHeaders($string): array
+{
+    $string = normalize_newlines($string);
+    $reconstructed = array();
+    $headers = array();
+    $ended = false;
+    foreach (explode("\n", $string) as $line) {
+        if ($line === '') {
+            if ($ended) {
+                $reconstructed[] = '';
+            }
+            $ended = true;
+            continue;
+        }
+        if ($ended) $reconstructed[] = $line; else {
+            [$name, $value] = explode(':', $line, 2);
+            if (str_starts_with($value, "\x20")) $value = substr($value, 1);
+
+            if (array_key_exists($name, $headers)) {
+                $headers[$name] = "$headers[$name],\x20$value";
+            } else {
+                $headers[$name] = $value;
+            }
+        }
+    }
+    return array('headers' => $headers, 'body' => implode("\n", $reconstructed));
+}
+
 namespace Helpers\Getters;
 
 function readJSON(string $path): mixed
