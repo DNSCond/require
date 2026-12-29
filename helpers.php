@@ -39,7 +39,7 @@ function normalize_newlines(string $string): string
     return str_replace("\r", "\n", str_replace("\r\n", "\n", "$string"));
 }
 
-function parseHeaders($string): array
+function parseHeaders(string $string, bool $toLowerCase = false): array
 {
     $string = normalize_newlines($string);
     $reconstructed = array();
@@ -56,7 +56,7 @@ function parseHeaders($string): array
         if ($ended) $reconstructed[] = $line; else {
             [$name, $value] = explode(':', $line, 2);
             if (str_starts_with($value, "\x20")) $value = substr($value, 1);
-
+            if ($toLowerCase) $name = strtolower($name);
             if (array_key_exists($name, $headers)) {
                 $headers[$name] = "$headers[$name],\x20$value";
             } else {
