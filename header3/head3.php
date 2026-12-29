@@ -184,16 +184,17 @@ function create_head3(string $title, array $user_options): void
     echo "<nav class=headernav $baseColor><div>\n" . implode('', $links) . "\n</div></nav>";
     if ($linkarrays = $options['linkarrays'] ?? array(['text' => 'ANTRequest.nl', 'href' => 'https://antrequest.nl/'])) {
         echo "<nav class=breadcrumbs-list><div><ol>";
-        if (!is_null($arr = array_shift($linkarrays))) {
-            $text = htmlspecialchars12("{$arr['text']}");
-            $href = htmlspecialchars12("{$arr['href']}");
-            echo "<li><a href='$href' aria-current=page>$text</a>";
-        }
+        $arr = array_pop($linkarrays);
         foreach ($linkarrays as $arr) {
             if (is_null($arr)) continue;
             $text = htmlspecialchars12("{$arr['text']}");
             $href = htmlspecialchars12("{$arr['href']}");
             echo "\n<li><a href='$href'>$text</a>";
+        }
+        if (!is_null($arr)) {
+            $text = htmlspecialchars12("{$arr['text']}");
+            $href = htmlspecialchars12("{$arr['href']}");
+            echo "<li><a href='$href' aria-current=page>$text</a>";
         }
         echo "</ol></div></nav>";
     }
